@@ -1,0 +1,5 @@
+{
+  "name": "yanayiApp",
+  "description": "A global weather dashboard providing real-time conditions for cities worldwide using Gemini AI with Google Search grounding.",
+  "requestFramePermissions": []
+}
