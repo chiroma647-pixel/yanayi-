@@ -1,20 +1,35 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# yanayiApp - Netlify Deployment Guide
 
-# Run and deploy your AI Studio app
+This application is ready to be deployed on Netlify. Follow these steps to get it live:
 
-This contains everything you need to run your app locally.
+## 1. Prerequisites
+- A [Netlify](https://www.netlify.com/) account.
+- The source code pushed to a Git repository (GitHub, GitLab, or Bitbucket).
 
-View your app in AI Studio: https://ai.studio/apps/245f5ec3-9a94-4d11-b643-ce496806e26d
+## 2. Deployment Steps
+1. Log in to your Netlify dashboard.
+2. Click **"Add new site"** -> **"Import an existing project"**.
+3. Connect your Git provider and select the repository for **yanayiApp**.
+4. Netlify should automatically detect the build settings from `netlify.toml`:
+   - **Build command:** `npm run build`
+   - **Publish directory:** `dist`
+5. **CRITICAL: Set Environment Variables**
+   - Go to **Site configuration** -> **Environment variables**.
+   - Add a new variable:
+     - **Key:** `GEMINI_API_KEY`
+     - **Value:** Your Google AI Studio API key.
+6. Click **"Deploy site"**.
 
-## Run Locally
+## 3. Configuration Details
+- **SPA Routing:** The `netlify.toml` file includes a redirect rule (`/* -> /index.html 200`) to ensure that client-side routing works correctly when users refresh the page or navigate directly to a URL.
+- **Node.js Version:** The project is configured to use Node.js 22.
 
-**Prerequisites:**  Node.js
+## 4. Local Testing
+To test the production build locally before deploying:
+```bash
+npm run build
+npx serve -s dist
+```
 
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+---
+*Note: This app uses Gemini AI with Google Search grounding, which requires a valid API key to function.*
